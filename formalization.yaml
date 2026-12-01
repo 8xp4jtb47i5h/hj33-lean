@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Hales–Jewett lower bound HJ(3,3) ≥ 22"
+  description: >-
+    The Hales–Jewett number HJ(3,3) is the least n such that every 3-colouring of [3]^n contains a
+    monochromatic combinatorial line. Mouhib (arXiv:2607.02226) raised the lower bound from 14 to
+    22 by a computer-assisted symmetric colouring of [3]^21. We prove HJ(3,3) ≥ 22 in Lean, with
+    Mathlib's combinatorial lines: the colouring of a word depends only on its numbers of 1s and
+    2s, a general lemma reduces line-freeness to the absence of monochromatic corners in the
+    discrete simplex, and an independently found corner-free colouring of the 253 simplex cells is
+    checked by the kernel.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05C55"]
+
+sources:
+  - title: "One-Weight Colorings, the Symmetric Class, and Lower Bounds for Hales–Jewett Numbers"
+    authors:
+      - "Younes Mouhib"
+    id: "arXiv:2607.02226"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2607.02226"
+    relationship: "formalizes"
+    note: >-
+      Theorem thm:hj33-22 (HJ(3,3) ≥ 22, computer-assisted) and the reduction of symmetric
+      colourings to corner-free colourings of the simplex (Lemma lem:pattern). The paper's
+      certificate is recorded in the author's thesis; the certificate used here was found
+      independently with a SAT solver (kissat) for this formalization. The Lean statements and
+      proofs are our own.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: the existence of a 3-colouring of [3]^21 without a monochromatic combinatorial line
+    (Mathlib's Combinatorics.Line) is proved, with no sorry and only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib, C++, Python and the kissat
+        SAT solver. The simplex colouring was found by kissat on a CNF with one variable per cell
+        and colour and one clause per corner and colour, re-checked by a Python script, and
+        certified in Lean by decide +kernel over all corners.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to pursue open problems and recent results found by mining
+        arXiv papers, preferring those that can be certified in Lean.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    The statement is the existence of a line-free colouring of [3]^21 with alphabet and colours
+    Fin 3, which is what HJ(3,3) ≥ 22 means; Mathlib has no named Hales–Jewett number. Lines are
+    Mathlib's Combinatorics.Line (at least one moving coordinate), and IsMono is Mathlib's.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The colouring was checked by an independent Python script before the Lean check. The instance
+    sizes (253 cells, 1771 corners) agree with the paper. No independent human mathematical review
+    has been performed.
+
+alignment:
+  namespace: "HJ33"
+  statements:
+    - source: "arXiv:2607.02226, Theorem thm:hj33-22 (HJ(3,3) ≥ 22)"
+      lean: "HJ33.exists_lineFree_coloring_21"
+      module: "Challenge"
+      status: "proved"
+      note: "A 3-colouring of [3]^21 with no monochromatic combinatorial line."
+
+acknowledgements: >-
+  Mathlib (in particular Combinatorics.HalesJewett); Y. Mouhib for the reduction and the record;
+  Palomar's starter template.
